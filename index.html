@@ -197,6 +197,7 @@ function buildDays(){
   for(let i=0;i<21&&out.length<7;i++){
     const d=new Date(start);d.setDate(start.getDate()+i);const k=iso(d),w=d.getDay();
     if(k===REOPEN)out.push({k,date:d,label:'Lun 30 nov',note:'Reapertura · 2 × $15.000',price:15000,slots:WEEK_SLOTS});
+    else if(k==='2026-12-24')out.push({k,date:d,label:'Jue 24 dic',note:'Nochebuena · despacho hasta las 17:00',price:15000,slots:['14:00','17:00']});
     else if(w>=4&&w<=6)out.push({k,date:d,label:DIA[w]+' '+d.getDate()+' '+MES[d.getMonth()],note:w===4?'Jueves de Club · 2 × $15.000':'2 × $16.000',price:w===4?15000:16000,slots:w===6?SAT_SLOTS:WEEK_SLOTS});
   }
   return out;
