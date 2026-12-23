@@ -32,6 +32,12 @@ header{padding:calc(28px + env(safe-area-inset-top)) max(5vw,16px) 18px;backgrou
 .sub{margin:6px 0 0;color:#c1ff72;font-weight:600}
 .hours{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .hours span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.carta{margin-top:14px;border-collapse:collapse;width:100%;max-width:520px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;overflow:hidden}
+.carta td{padding:8px 12px;border-top:1px solid rgba(255,255,255,.12);vertical-align:top}
+.carta tr:first-child td{border-top:0}
+.carta td:last-child{text-align:right;font-weight:800;color:#c1ff72;white-space:nowrap}
+.carta small{display:block;font-weight:400;font-size:13px;color:#cfe3e3}
+.cartanote{margin:8px 0 0;font-size:13px;color:#cfe3e3}
 main{max-width:1100px;margin:0 auto;padding:20px max(4vw,14px) 140px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 340px;padding-bottom:40px}}
 section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -86,7 +92,16 @@ aside{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2
 <header>
   <h1 class="brand">Blue Prince Club</h1>
   <p class="sub">Mojitos 100% fruta · potes de 1,2 litros</p>
-  <div class="hours"><span>Abrimos jueves, viernes y sábado</span><span>2 potes $16.000</span><span>Jueves de Club 2 × $15.000</span><span>3 NOT-jitos sin alcohol $20.000</span><span>🎉 Pack Fiesta 6 + 1 de regalo $48.000</span><span>Despachos desde las 19:30 · sáb desde las 14:00</span></div>
+  <div class="hours"><span>Abrimos jueves, viernes y sábado</span><span>Despachos desde las 19:30 · sáb desde las 14:00</span></div>
+  <table class="carta" aria-label="Precios">
+    <tr><td>Pack 2 mojitos</td><td>$16.000<small>jueves $15.000</small></td></tr>
+    <tr><td>1 mojito</td><td>$10.000</td></tr>
+    <tr><td>Pack 3 NOT-jitos <small>sin alcohol</small></td><td>$15.000<small>$5.000 c/u</small></td></tr>
+    <tr><td>1 NOT-jito <small>sin alcohol</small></td><td>$6.000</td></tr>
+    <tr data-until="2026-12-24"><td>🎄 Pack Navidad <small>3 mojitos + 1 NOT-jito · 4,8 litros</small></td><td>$27.000<small>entrega jue 24 dic</small></td></tr>
+    <tr><td>🎉 Pack Fiesta <small>6 mojitos + 1 NOT-jito de regalo</small></td><td>$48.000<small>hasta el 3 de enero</small></td></tr>
+  </table>
+  <p class="cartanote">Todos los potes son de 1,2 litros. Envío aparte o retiro gratis.</p>
 </header>
 <div class="install" id="install" role="region" aria-label="Instalar app">
   <span id="installTxt">Instala Blue Prince en tu teléfono y pide en 2 toques.</span>
@@ -162,10 +177,12 @@ const MODES=[
 const REOPEN='2026-11-30';
 const PRODUCTS={
  m2:{label:'Pack 2 mojitos',short:'2 mojitos',n:2,alc:true,price:d=>d},
- n3:{label:'Pack 3 NOT-jitos (sin alcohol) · $20.000',short:'3 NOT-jitos',n:3,alc:false,price:()=>20000},
+ n3:{label:'Pack 3 NOT-jitos (sin alcohol) · $15.000',short:'3 NOT-jitos',n:3,alc:false,price:()=>15000},
  m1:{label:'1 mojito · $10.000',short:'1 mojito',n:1,alc:true,price:()=>10000},
- n1:{label:'1 NOT-jito (sin alcohol) · $8.000',short:'1 NOT-jito',n:1,alc:false,price:()=>8000},
+ n1:{label:'1 NOT-jito (sin alcohol) · $6.000',short:'1 NOT-jito',n:1,alc:false,price:()=>6000},
+ pn:{label:'🎄 Pack Navidad: 3 mojitos + 1 NOT-jito · $27.000',short:'Pack Navidad (3 mojitos + 1 NOT-jito)',n:4,alc:true,price:()=>27000,until:'2026-12-24'},
  pf:{label:'🎉 Pack Fiesta: 6 mojitos + 1 NOT-jito de regalo · $48.000',short:'Pack Fiesta (6 mojitos + 1 NOT-jito de regalo)',n:7,alc:true,price:()=>48000,until:'2027-01-03'}};
+document.querySelectorAll('.carta tr[data-until]').forEach(r=>{const t=new Date();const k=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(k>r.dataset.until)r.remove()});
 const availFor=(k,day)=>!PRODUCTS[k].until||!day||day.k<=PRODUCTS[k].until;
 const itemPrice=(price,p)=>PRODUCTS[p[0]].price(price);
 const hasAlcohol=()=>st.packs.some(p=>PRODUCTS[p[0]].alc);
@@ -207,7 +224,7 @@ function packsUI(){
   $('packs').innerHTML=st.packs.map((p,i)=>`<div class="pack"><b>Producto ${i+1}</b><span class="pp">${clp(itemPrice(price,p))}</span>
    <button type="button" class="x" data-del="${i}" aria-label="Quitar producto ${i+1}" ${st.packs.length<2?'disabled style="visibility:hidden"':''}>×</button>
    <select class="ty" aria-label="Producto ${i+1}" data-i="${i}" data-j="0">${tops(p[0])}</select>
-   ${p.slice(1).map((f,j)=>`${p[0]==='pf'&&j===6?'<b>Regalo NOT-jito:</b>':''}<select aria-label="Producto ${i+1}, pote ${j+1}${p[0]==='pf'&&j===6?' (regalo NOT-jito)':''}" data-i="${i}" data-j="${j+1}">${opts(f)}</select>`).join('')}
+   ${p.slice(1).map((f,j)=>`${p[0]==='pf'&&j===6?'<b>Regalo NOT-jito:</b>':''}${p[0]==='pn'&&j===3?'<b>NOT-jito:</b>':''}<select aria-label="Producto ${i+1}, pote ${j+1}${p[0]==='pf'&&j===6?' (regalo NOT-jito)':''}" data-i="${i}" data-j="${j+1}">${opts(f)}</select>`).join('')}
    ${p[0]==='m2'?`<label class="check split"><input type="checkbox" data-split="${i}"${p.split?' checked':''}> <span>Dividir: 1 pote ahora y 1 la próxima semana (mismo precio; solo se suma el envío de la 2ª entrega)</span></label>`:''}</div>`).join('');
 }
 $('packs').addEventListener('change',e=>{const s=e.target;if(s.dataset.split!=null){st.packs[+s.dataset.split].split=s.checked;render(false);return}if(s.dataset.i==null)return;const i=+s.dataset.i;st.packs[i][s.dataset.j]=s.value;if(s.dataset.j==='0')st.packs[i]=fit(st.packs[i]);render(s.dataset.j==='0')});
