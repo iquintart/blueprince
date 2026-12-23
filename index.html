@@ -99,7 +99,7 @@ aside{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2
     <tr><td>Pack 3 NOT-jitos <small>sin alcohol</small></td><td>$15.000<small>$5.000 c/u</small></td></tr>
     <tr><td>1 NOT-jito <small>sin alcohol</small></td><td>$6.000</td></tr>
     <tr data-until="2026-12-24"><td>🎄 Pack Navidad <small>3 mojitos + 1 NOT-jito · 4,8 litros</small></td><td>$27.000<small>entrega jue 24 dic</small></td></tr>
-    <tr><td>🎉 Pack Fiesta <small>6 mojitos + 1 NOT-jito de regalo</small></td><td>$48.000<small>hasta el 3 de enero</small></td></tr>
+    <tr><td>🎉 Pack Fiesta <small>6 mojitos + 1 NOT-jito de regalo · 8,4 litros</small></td><td>$48.000<small>hasta el 3 de enero</small></td></tr>
   </table>
   <p class="cartanote">Todos los potes son de 1,2 litros. Envío aparte o retiro gratis.</p>
 </header>
@@ -181,7 +181,7 @@ const PRODUCTS={
  m1:{label:'1 mojito · $10.000',short:'1 mojito',n:1,alc:true,price:()=>10000},
  n1:{label:'1 NOT-jito (sin alcohol) · $6.000',short:'1 NOT-jito',n:1,alc:false,price:()=>6000},
  pn:{label:'🎄 Pack Navidad: 3 mojitos + 1 NOT-jito · $27.000',short:'Pack Navidad (3 mojitos + 1 NOT-jito)',n:4,alc:true,price:()=>27000,until:'2026-12-24'},
- pf:{label:'🎉 Pack Fiesta: 6 mojitos + 1 NOT-jito de regalo · $48.000',short:'Pack Fiesta (6 mojitos + 1 NOT-jito de regalo)',n:7,alc:true,price:()=>48000,until:'2027-01-03'}};
+ pf:{label:'🎉 Pack Fiesta: 6 mojitos + 1 NOT-jito de regalo (8,4 L) · $48.000',short:'Pack Fiesta (6 mojitos + 1 NOT-jito de regalo)',n:7,alc:true,price:()=>48000,until:'2027-01-03'}};
 document.querySelectorAll('.carta tr[data-until]').forEach(r=>{const t=new Date();const k=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(k>r.dataset.until)r.remove()});
 const availFor=(k,day)=>!PRODUCTS[k].until||!day||day.k<=PRODUCTS[k].until;
 const itemPrice=(price,p)=>PRODUCTS[p[0]].price(price);
